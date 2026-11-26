@@ -12,10 +12,14 @@ map_ssd <- redist_map(ri_shp, pop_tol = 0.05,
 map_shd <- redist_map(ri_shp, pop_tol = 0.05,
     existing_plan = shd_2020, adj = ri_shp$adj)
 
+# Creates county_muni column to
+map_ssd <- map_ssd |>
+mutate(county_muni = if_else(is.na(muni), county, str_c(county, muni)))
+
 # TODO any filtering, cores, merging, etc.
-# Add total splits constraint
+# Add muni splits constraint
 constr <- redist_constr(map_ssd) |>
-  add_constr_splits(strength = 2, admin = map_ssd$muni)
+  add_constr_splits(strength = 0.5, admin = county_muni)
 
 # TODO remove if not necessary. Adjust pop_muni as needed to balance county/muni splits
 # make pseudo counties with default settings
