@@ -16,10 +16,17 @@ map_shd <- redist_map(ri_shp, pop_tol = 0.05,
 map_ssd <- map_ssd |>
 mutate(county_muni = if_else(is.na(muni), county, str_c(county, muni)))
 
+# Creates county_muni column to
+map_shd <- map_shd |>
+  mutate(county_muni = if_else(is.na(muni), county, str_c(county, muni)))
+
 # TODO any filtering, cores, merging, etc.
 # Add muni splits constraint
 constr <- redist_constr(map_ssd) |>
   add_constr_splits(strength = 0.5, admin = county_muni)
+
+constr_shd <- redist_constr(map_shd) |>
+  add_constr_polsby(strength = 2, perim_df = NULL)
 
 # TODO remove if not necessary. Adjust pop_muni as needed to balance county/muni splits
 # make pseudo counties with default settings
