@@ -20,11 +20,11 @@ cli_process_start("Running simulations for {.pkg RI_shd_2020}")
 set.seed(2020)
 
 # TODO set equal to one third of number of districts, increase by 10-15 if no convergence
-mh_accept_per_smc <- ceiling(n_distinct(map_shd$shd_2020)/3) + 105
+mh_accept_per_smc <- ceiling(n_distinct(map_shd$shd_2020)/3) + 205
 
 plans <- redist_smc(
   map_shd,
-  nsims = 3000, runs = 5,
+  nsims = 5000, runs = 5,
   constraints = constr_shd,
   counties = county_muni,
   sampling_space = "linking_edge",
